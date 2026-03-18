@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div>
+                <h1>NovaTech Support Dashboard</h1>
+                <p class="subtitle">Monitor submitted tickets and their predicted categories.</p>
+            </div>
+            <div>
+              <a href="/add-ticket" class="nav-btn">+ New Ticket</a>
+              <a href="/logout" class="nav-btn secondary-btn">Logout</a>
+          </div>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card">
+                <h3>Total Tickets</h3>
+                <p>{{ total_tickets }}</p>
+            </div>
+            <div class="summary-card">
+                <h3>Open Tickets</h3>
+                <p>{{ open_tickets }}</p>
+            </div>
+            <div class="summary-card">
+                <h3>High Priority Tickets</h3>
+                <p>{{ high_priority_tickets }}</p>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h2>All Tickets</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Branch</th>
+                        <th>Product</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets %}
+                    <tr>
+                        <td>{{ ticket[0] }}</td>
+                        <td>{{ ticket[1] }}</td>
+                        <td>{{ ticket[3] }}</td>
+                        <td>{{ ticket[4] }}</td>
+                        <td>{{ ticket[5] }}</td>
+                        <td>{{ ticket[7] }}</td>
+                        <td>
+                            {% if ticket[8] == "High" %}
+                                <span class="priority high">High</span>
+                            {% elif ticket[8] == "Medium" %}
+                                <span class="priority medium">Medium</span>
+                            {% elif ticket[8] == "Low" %}
+                                <span class="priority low">Low</span>
+                            {% else %}
+                                {{ ticket[8] }}
+                            {% endif %}
+                        </td>
+                        <td>{{ ticket[9] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

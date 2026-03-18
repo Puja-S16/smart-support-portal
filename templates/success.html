@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Submitted</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Ticket Submitted Successfully</h1>
+            <p class="subtitle">Your support request has been recorded.</p>
+
+            <p><strong>Predicted Category:</strong> {{ category }}</p>
+            <p><strong>Predicted Priority:</strong> {{ priority }}</p>
+
+            <br>
+            <a href="/add-ticket" class="nav-btn">Submit Another Ticket</a>
+            
+        </div>
+    </div>
+</body>
+</html>
